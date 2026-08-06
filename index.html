@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sonam Ansari · Professional CV</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Font: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #eef2f7;
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 30px 20px;
+    }
+
+    .cv-card {
+      max-width: 1000px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 25px 50px -12px rgba(0, 20, 30, 0.25);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 34% 66%;
+      transition: all 0.2s;
+    }
+
+    /* ===== LEFT COLUMN – fresh navy/blue ===== */
+    .left-panel {
+      background: #1a3a5c;  /* deep blue */
+      color: #eef4fa;
+      padding: 40px 30px 36px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .photo-frame {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: #2b5275;
+      border: 4px solid #79b8e0;
+      overflow: hidden;
+      margin: 0 auto 4px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #1f4466;
+      color: #b8d4ed;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-align: center;
+    }
+    .photo-placeholder i {
+      font-size: 3.2rem;
+      margin-bottom: 4px;
+      opacity: 0.7;
+    }
+
+    .left-panel h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #b8d8f5;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+    }
+
+    .left-panel h2 i {
+      margin-right: 10px;
+      color: #79b8e0;
+      width: 24px;
+    }
+
+    .about-text {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: #d3e2f0;
+      margin-top: -6px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: #d3e2f0;
+      margin-bottom: 12px;
+    }
+
+    .contact-item i {
+      width: 22px;
+      font-size: 1rem;
+      color: #79b8e0;
+      text-align: center;
+    }
+
+    .contact-item a {
+      color: #d3e2f0;
+      text-decoration: none;
+      transition: 0.15s;
+    }
+    .contact-item a:hover {
+      color: white;
+      text-decoration: underline;
+    }
+
+    .skill-tag {
+      font-size: 0.85rem;
+      padding: 5px 0;
+      color: #d3e2f0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: space-between;
+    }
+    .skill-tag span:last-child {
+      color: #9ac2e0;
+      font-weight: 300;
+    }
+
+    .lang-item {
+      font-size: 0.85rem;
+      padding: 5px 0;
+      color: #d3e2f0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: space-between;
+    }
+    .lang-item span:last-child {
+      color: #9ac2e0;
+      font-weight: 300;
+    }
+
+    /* ===== RIGHT COLUMN ===== */
+    .right-panel {
+      background: #ffffff;
+      padding: 40px 38px 40px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .right-panel .name-title h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -1px;
+      color: #0a2647;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .right-panel .subhead {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #1a5a8a;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      border-bottom: 3px solid #1a5a8a;
+      display: inline-block;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+    }
+
+    .right-panel h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #0a2647;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      border-bottom: 2px solid #e6edf6;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .right-panel h3 i {
+      color: #1a5a8a;
+      font-size: 1rem;
+      width: 24px;
+    }
+
+    .exp-item {
+      margin-bottom: 22px;
+    }
+
+    .exp-item .exp-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-weight: 600;
+      color: #0a2647;
+      font-size: 1rem;
+      margin-bottom: 2px;
+    }
+
+    .exp-item .exp-header .org {
+      font-weight: 500;
+      color: #1a5a8a;
+    }
+
+    .exp-item .exp-date {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #4a6f8f;
+      letter-spacing: 0.2px;
+    }
+
+    .exp-item .exp-desc {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #1e3b52;
+      margin-top: 6px;
+      padding-left: 6px;
+      list-style-type: disc;
+      list-style-position: inside;
+    }
+
+    .exp-item .exp-desc li {
+      margin-bottom: 4px;
+    }
+
+    .edu-item {
+      margin-bottom: 14px;
+    }
+
+    .edu-item .degree {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #0a2647;
+    }
+
+    .edu-item .meta {
+      font-size: 0.8rem;
+      color: #3b6484;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin-top: 2px;
+    }
+
+    /* ===== responsive ===== */
+    @media (max-width: 780px) {
+      .cv-card {
+        grid-template-columns: 1fr;
+        border-radius: 24px;
+      }
+
+      .left-panel {
+        padding: 30px 28px;
+      }
+
+      .right-panel {
+        padding: 28px 24px 32px;
+      }
+
+      .photo-frame {
+        width: 120px;
+        height: 120px;
+      }
+
+      .right-panel .name-title h1 {
+        font-size: 2.2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .right-panel .name-title h1 {
+        font-size: 1.8rem;
+      }
+
+      .left-panel {
+        padding: 24px 18px;
+      }
+
+      .right-panel {
+        padding: 20px 16px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cv-card">
+
+  <!-- ===== LEFT PANEL (blue) ===== -->
+  <aside class="left-panel">
+    <!-- Photo -->
+    <div class="photo-frame">
+      <!-- Replace src with your own image -->
+      <img src="my image.jpeg"
+           alt="Sonam Ansari photo">
+    </div>
+
+    <!-- ABOUT -->
+    <div>
+      <h2><i class="fas fa-user-circle"></i> ABOUT ME</h2>
+      <div class="about-text">
+        Dedicated Commerce &amp; Education professional with a B.Com from Delhi University and a BSTC diploma. 
+        Certified in IT (RSCIT). Passionate about teaching, administration, and using organizational skills 
+        to drive growth.
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div>
+      <h2><i class="fas fa-address-card"></i> CONTACT</h2>
+      <div class="contact-item"><i class="fas fa-phone-alt"></i> <a href="tel:7823040564">7823040564</a></div>
+      <div class="contact-item"><i class="fas fa-envelope"></i> <a href="mailto:sonam.ansari@email.com">sonamansari78230@email.com</a></div>
+      <div class="contact-item"><i class="fas fa-globe"></i> <a href="#">www.sonamansari.com</a></div>
+      <div class="contact-item"><i class="fas fa-map-marker-alt"></i> Jaipur, India</div>
+    </div>
+
+    <!-- SKILLS -->
+    <div>
+      <h2><i class="fas fa-cog"></i> SKILLS</h2>
+      <div class="skill-tag"><span>Communication</span> <span>★★★★★</span></div>
+      <div class="skill-tag"><span>Classroom Management</span> <span>★★★★☆</span></div>
+      <div class="skill-tag"><span>MS Office Suite</span> <span>★★★★★</span></div>
+      <div class="skill-tag"><span>Tally (Basic)</span> <span>★★★☆☆</span></div>
+      <div class="skill-tag"><span>Team Leadership</span> <span>★★★★☆</span></div>
+    </div>
+
+    <!-- LANGUAGES -->
+    <div>
+      <h2><i class="fas fa-language"></i> LANGUAGES</h2>
+      <div class="lang-item"><span>English</span> <span>Fluent</span></div>
+      <div class="lang-item"><span>Hindi</span> <span>Native</span></div>
+      <div class="lang-item"><span>Urdu</span> <span>Professional</span></div>
+    </div>
+  </aside>
+
+  <!-- ===== RIGHT PANEL ===== -->
+  <main class="right-panel">
+
+    <!-- NAME + TITLE -->
+    <div class="name-title">
+      <h1>Sonam Ansari</h1>
+      <div class="subhead"><i class="fas fa-graduation-cap" style="margin-right: 8px;"></i> B.Com · BSTC · RSCIT</div>
+    </div>
+
+    <!-- WORK EXPERIENCE -->
+    <section>
+      <h3><i class="fas fa-briefcase"></i> WORK EXPERIENCE</h3>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <span>Academic Administrator &amp; Teacher</span>
+          <span class="org">Delhi Public School</span>
+        </div>
+        <div class="exp-date">2020 – Present · New Delhi</div>
+        <ul class="exp-desc">
+          <li>Developed and implemented engaging lesson plans to improve student retention.</li>
+          <li>Managed classroom administration, attendance records, and academic progress.</li>
+          <li>Collaborated with parents and faculty to create a supportive learning environment.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <span>Administrative Trainee</span>
+          <span class="org">Excel Tech Solutions</span>
+        </div>
+        <div class="exp-date">2016 – 2018 · New Delhi</div>
+        <ul class="exp-desc">
+          <li>Assisted in daily office administration, data entry, and report preparation.</li>
+          <li>Supported the team with presentations, documentation, and scheduling.</li>
+          <li>Coordinated internal communications and maintained filing systems.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <span>Teaching Intern</span>
+          <span class="org">Bright Future Academy</span>
+        </div>
+        <div class="exp-date">2015 – 2016 · New Delhi</div>
+        <ul class="exp-desc">
+          <li>Assisted senior teachers in classroom management and lesson delivery.</li>
+          <li>Conducted extra-curricular activities and helped with student assessments.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section>
+      <h3><i class="fas fa-university"></i> EDUCATION</h3>
+
+      <div class="edu-item">
+        <div class="degree">BACHELOR OF COMMERCE (B.Com)</div>
+        <div class="meta"><span>University of Delhi</span> <span>2013</span></div>
+      </div>
+
+      <div class="edu-item">
+        <div class="degree">BSTC (Basic School Training Certificate)</div>
+        <div class="meta"><span>Rajasthan / State Board</span> <span>2015</span></div>
+      </div>
+
+      <div class="edu-item">
+        <div class="degree">RSCIT (Rajasthan State Certificate in IT)</div>
+        <div class="meta"><span>Vardhman Mahaveer Open University</span> <span>2016</span></div>
+      </div>
+    </section>
+
+    <!-- DECLARATION -->
+    <div style="margin-top: 10px; padding-top: 16px; border-top: 2px solid #e6edf6; font-size: 0.85rem; color: #1e3b52; display: flex; flex-wrap: wrap; justify-content: space-between;">
+      <span><i class="fas fa-check-circle" style="color: #1a5a8a; margin-right: 6px;"></i> I declare that all information is true and correct.</span>
+      <span><strong>Date:</strong> 05/08/2026  |  <strong>Place:</strong> Jaipur</span>
+      <span style="font-weight: 600; color: #0a2647;">(Sonam Ansari)</span>
+    </div>
+
+  </main>
+</div>
+<!-- end cv-card -->
+
+</body>
+</html>
